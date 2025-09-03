@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= post.title %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="post-page">
+  <header>
+    <nav>
+      <a href="/" class="logo">📝 MyBlog</a>
+      <div class="nav-links">
+        <a href="/">← All Posts</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="post-container">
+    <article class="post">
+      <header class="post-header">
+        <h1><%= post.title %></h1>
+        <p class="post-meta">
+          By: <strong><%= post.author %></strong> •
+          <time><%= post.createdAt.toLocaleDateString() %></time>
+        </p>
+      </header>
+
+      <div class="post-content">
+        <% post.content.split('\n').forEach(paragraph => { %>
+          <p><%= paragraph %></p>
+        <% }); %>
+      </div>
+    </article>
+
+    <aside class="related">
+      <h3>You Might Also Like</h3>
+      <ul id="related-posts"></ul>
+    </aside>
+  </main>
+
+  <footer>
+    &copy; <%= new Date().getFullYear() %> MyBlog. All rights reserved.
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
