@@ -20,7 +20,7 @@ mongoose.connect(process.env.MONGO_URI)
   .catch(err => console.error('❌ DB Error:', err));
 
 // Routes
-const postRoutes = require('./routes/posts'); // ✅ Correct path: ./routes/posts
+const postRoutes = require('./routes/posts'); 
 app.use('/api/posts', postRoutes);
 
 // Homepage - list posts
